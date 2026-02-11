@@ -43,7 +43,7 @@ async def read_books_by_category(category: str, author: str = None):
 
 
 @app.post("/create_books")
-async def create_book(data=Body):
+async def create_book(data=Body()):
     book = dict(data)
     book["id"] = len(BOOKS) + 1
     BOOKS.append(book)
